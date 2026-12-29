@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111116" />
+  <title>365 Savings — 2027 Rupee Challenge</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+          },
+          borderRadius: {
+            sm: '6px',
+            DEFAULT: '8px',
+            md: '12px',
+            lg: '16px',
+            xl: '20px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Top App Header -->
+  <header class="app-header sticky top-0 z-30">
+    <!-- Dashboard Header Bar -->
+    <div id="header-dashboard" class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#dashboard" class="flex items-center gap-3 min-w-0">
+        <span class="w-9 h-9 rounded-full bg-[#6D28D9] text-white inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">lock</span>
+        </span>
+        <div class="min-w-0">
+          <span class="font-headline font-bold text-sm sm:text-base tracking-wide block leading-tight text-[#FACC15]">365 SAVINGS</span>
+          <span class="text-[11px] text-[#FEF9C3]/75 md:hidden block leading-tight">2027 Vault</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="header-chip hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium tabular-nums">
+          Year: 2027
+        </span>
+
+        <button id="btn-sound-toggle" type="button" aria-label="Toggle sound effects" aria-pressed="true"
+          class="header-icon-btn w-9 h-9 rounded-full md:rounded-md inline-flex items-center justify-center active:scale-95 transition-transform">
+          <span id="sound-icon" class="material-symbols-outlined text-[19px]" aria-hidden="true">volume_up</span>
+        </button>
+
+        <button id="btn-theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false"
+          class="header-icon-btn hidden md:inline-flex w-9 h-9 rounded-md items-center justify-center active:scale-95 transition-transform">
+          <span id="theme-icon" class="material-symbols-outlined text-[19px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button id="btn-settings" type="button" aria-label="Open settings"
+          class="header-icon-btn w-9 h-9 rounded-full md:rounded-md inline-flex items-center justify-center active:scale-95 transition-transform">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span>
+        </button>
+
+        <button id="btn-reset" type="button" aria-label="Reset challenge"
+          class="header-chip h-9 px-2.5 sm:px-3.5 rounded-full md:rounded-md inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium active:scale-95 transition-transform">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+          <span class="hidden sm:inline">Reset challenge</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Detail View Header Bar -->
+    <div id="header-detail" class="hidden max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btn-back-dashboard" type="button"
+          class="header-chip h-9 px-3 rounded-full md:rounded-md inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium shrink-0 active:scale-95 transition-transform">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline">Back to 365 Grid</span>
+          <span class="sm:hidden">Back</span>
+        </button>
+        <h1 id="detail-header-title" class="font-headline font-semibold text-sm sm:text-base text-[#FACC15] truncate">
+          Day #100 Detail
+        </h1>
+      </div>
+
+      <span class="header-chip inline-flex items-center px-3 py-1 rounded-full text-xs font-medium tabular-nums shrink-0">
+        <span class="hidden sm:inline">Year:&nbsp;</span>2027
+      </span>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: DASHBOARD (Desktop & Mobile)
+       ========================================================= -->
+  <main id="view-dashboard" class="view-panel max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8 pb-24 md:pb-12 flex flex-col gap-6 sm:gap-8">
+
+    <!-- MOBILE: Compact Dark Vault Card -->
+    <section id="section-vault" aria-label="Savings vault summary" class="md:hidden mobile-vault-card rounded-2xl p-5 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-semibold tracking-wider uppercase text-[#FACC15]/80">Total Saved</p>
+          <p id="m-stat-total-saved" class="font-headline font-bold text-3xl text-[#FACC15] tabular-nums mt-0.5">₹0</p>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#6D28D9] text-white text-xs font-semibold tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">trending_up</span>
+          <span id="m-stat-progress">0%</span>
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-[#FACC15]/85 font-medium">2027 Goal Progress</span>
+          <span id="m-progress-label" class="text-[#FACC15] tabular-nums font-medium">₹0 / ₹66,795</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+          <div id="m-progress-fill" class="h-full rounded-full bg-[#FACC15] transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 pt-1 border-t border-white/10">
+        <div>
+          <p class="text-[11px] text-[#FEF9C3]/70">Remaining</p>
+          <p id="m-stat-remaining" class="text-sm font-semibold text-[#FACC15] tabular-nums">₹66,795</p>
+        </div>
+        <div>
+          <p class="text-[11px] text-[#FEF9C3]/70">Completed</p>
+          <p id="m-stat-completed" class="text-sm font-semibold text-[#FACC15] tabular-nums">0 / 100</p>
+        </div>
+        <div class="text-right">
+          <p class="text-[11px] text-[#FEF9C3]/70">Target</p>
+          <p class="text-sm font-semibold text-[#FACC15] tabular-nums">₹66,795</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESKTOP: Hero + 4 Stat Cards + Progress Bar -->
+    <section class="hidden md:flex flex-col gap-6" aria-label="Savings overview">
+      <div>
+        <h1 class="font-headline font-bold text-4xl tracking-tight">Make every rupee count.</h1>
+        <p class="text-muted text-base mt-1">Small savings today, bigger dreams tomorrow.</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-medium text-muted">Total Saved</h2>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <p id="stat-total-saved" class="font-headline font-bold text-2xl tabular-nums">₹0</p>
+        </article>
+
+        <article class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-medium text-muted">Remaining Target</h2>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+          </div>
+          <p id="stat-remaining" class="font-headline font-bold text-2xl tabular-nums">₹66,795</p>
+        </article>
+
+        <article class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-medium text-muted">Completed</h2>
+            <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <p id="stat-completed" class="font-headline font-bold text-2xl tabular-nums">0 / 100</p>
+            <p id="stat-completed-total" class="text-[11px] text-muted tabular-nums mt-0.5">0 of 365 total days</p>
+          </div>
+        </article>
+
+        <article class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-medium text-muted">Progress</h2>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+          </div>
+          <p id="stat-progress" class="font-headline font-bold text-2xl tabular-nums">0%</p>
+        </article>
+      </div>
+
+      <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-4">
+          <span class="text-sm font-semibold">2027 Challenge Progress</span>
+          <span id="progress-label" class="text-xs font-medium text-muted tabular-nums">₹0 of ₹66,795</span>
+        </div>
+        <div id="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="2027 savings challenge progress"
+          class="progress-track w-full h-3 rounded-full overflow-hidden">
+          <div id="progress-fill" class="progress-fill h-full rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARED: Your Saving Journey Grid -->
+    <section id="section-grid" aria-labelledby="grid-heading" class="surface-card rounded-2xl p-4 sm:p-6 flex flex-col gap-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 id="grid-heading" class="font-headline font-semibold text-xl sm:text-2xl">Your Saving Journey</h2>
+          <p class="text-muted text-sm mt-0.5">Choose a number, save that amount, and mark your progress.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <!-- Filter Tabs -->
+          <div role="tablist" aria-label="Filter saving numbers"
+            class="surface-sub rounded-xl p-1 inline-flex items-center gap-1">
+            <button role="tab" type="button" data-filter="all" aria-selected="true"
+              class="filter-tab is-active flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+              All<span class="hidden sm:inline"> Numbers</span>
+            </button>
+            <button role="tab" type="button" data-filter="completed" aria-selected="false"
+              class="filter-tab flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+              Completed
+            </button>
+            <button role="tab" type="button" data-filter="remaining" aria-selected="false"
+              class="filter-tab flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap">
+              Remaining
+            </button>
+          </div>
+
+          <!-- Search -->
+          <form id="search-form" class="relative sm:w-52" role="search">
+            <label for="number-search" class="sr-only">Search saving number</label>
+            <input id="number-search" type="search" inputmode="numeric" placeholder="Find number (1–100)..."
+              class="app-input w-full h-10 pl-3.5 pr-9 rounded-xl text-sm tabular-nums" />
+            <span class="material-symbols-outlined text-[18px] text-muted pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          </form>
+        </div>
+      </div>
+
+      <!-- Unlocked Slot Selector -->
+      <div id="stage-selector" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" aria-label="Challenge slots"></div>
+
+      <!-- Lock Hint Banner -->
+      <div id="stage-lock-banner" class="surface-sub rounded-xl px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm">
+        <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">lock</span>
+        <span id="stage-lock-text">Complete all 100 days in your current slot to unlock and reveal the next days.</span>
+      </div>
+
+      <!-- Legend & Count -->
+      <div class="flex items-center justify-between gap-3 text-xs text-muted">
+        <div class="flex items-center gap-4">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded-full surface-sub inline-block"></span>
+            Pending
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded-full bg-accent-soft inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[13px] text-accent" aria-hidden="true">check_circle</span>
+            </span>
+            Saved
+          </span>
+        </div>
+        <span id="grid-showing-count" class="tabular-nums font-medium">Showing 100 numbers</span>
+      </div>
+
+      <!-- Responsive Number Grid -->
+      <div id="number-grid" role="grid" aria-label="Savings numbers grid"
+        class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-2"></div>
+
+      <!-- Empty Filter State -->
+      <div id="grid-empty" hidden class="surface-sub rounded-xl p-8 text-center flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-[28px] text-muted" aria-hidden="true">search_off</span>
+        <p id="grid-empty-text" class="text-sm text-muted">No numbers match your current filter.</p>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Recent Savings & Motivation -->
+    <section id="section-activity" class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch" aria-label="Activity and goal">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 lg:col-span-2 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline font-semibold text-lg">Recent Savings</h2>
+          <span class="text-xs font-medium text-muted">Activity log</span>
+        </div>
+
+        <ul id="recent-activity-list" class="divide-y divide-[var(--border-subtle)]"></ul>
+
+        <div id="activity-empty" class="py-6 text-center flex flex-col items-center gap-1.5">
+          <span class="material-symbols-outlined text-[26px] text-accent" aria-hidden="true">savings</span>
+          <p class="text-sm font-medium">No savings recorded yet</p>
+          <p class="text-xs text-muted">Tap any number in the grid above to mark your first saving.</p>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-3">
+          <span class="w-10 h-10 rounded-xl bg-accent-soft inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px] text-accent" aria-hidden="true">spa</span>
+          </span>
+          <div>
+            <h2 class="font-headline font-semibold text-lg">Consistency beats perfection.</h2>
+            <p class="text-sm text-muted mt-1">One small saving at a time. Keep going!</p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-subtle flex items-center justify-between text-sm">
+          <span class="text-muted">2027 Goal</span>
+          <span class="font-headline font-bold tabular-nums">₹66,795</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VIEW 3: NUMBER DETAIL VIEW (Dynamic for any day 1–365)
+       ========================================================= -->
+  <main id="view-detail" hidden class="view-panel max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 flex flex-col gap-6">
+
+    <!-- Primary Detail Card -->
+    <section aria-labelledby="detail-title" class="surface-card rounded-2xl p-5 sm:p-8 flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <span class="w-14 h-14 rounded-2xl bg-[#6D28D9] text-white inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">monetization_on</span>
+          </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 id="detail-title" class="font-headline font-bold text-2xl sm:text-3xl tabular-nums">Number #100</h2>
+              <span id="detail-status-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full surface-sub text-xs font-medium">
+                Pending
+              </span>
+            </div>
+            <p id="detail-subtitle" class="text-sm text-muted mt-1.5">
+              Complete this number by setting aside ₹100 toward your 2027 savings goal.
+            </p>
+          </div>
+        </div>
+
+        <div class="surface-sub rounded-2xl px-5 py-3.5 sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2">
+          <span class="text-xs font-medium text-muted">Saving Amount</span>
+          <span id="detail-amount" class="font-headline font-bold text-2xl sm:text-3xl tabular-nums">₹100</span>
+        </div>
+      </div>
+
+      <div class="h-px bg-[var(--border-subtle)]"></div>
+
+      <!-- Metadata 4-Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="surface-sub rounded-xl p-3.5">
+          <p class="text-xs text-muted">Challenge Year</p>
+          <p class="text-sm font-semibold mt-1 tabular-nums">2027</p>
+        </div>
+        <div class="surface-sub rounded-xl p-3.5">
+          <p class="text-xs text-muted">Share of Goal</p>
+          <p id="detail-share" class="text-sm font-semibold mt-1 tabular-nums">0.15%</p>
+        </div>
+        <div class="surface-sub rounded-xl p-3.5">
+          <p class="text-xs text-muted">Milestone</p>
+          <p id="detail-milestone" class="text-sm font-semibold mt-1 truncate">Century #100</p>
+        </div>
+        <div class="surface-sub rounded-xl p-3.5">
+          <p class="text-xs text-muted">Last Updated</p>
+          <p id="detail-updated" class="text-sm font-semibold mt-1 truncate">Not saved yet</p>
+        </div>
+      </div>
+
+      <div class="h-px bg-[var(--border-subtle)]"></div>
+
+      <!-- Actions -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <button id="detail-btn-toggle-save" type="button"
+            class="btn-primary h-11 px-5 rounded-xl inline-flex items-center justify-center gap-2 text-sm font-semibold active:scale-95 transition-transform">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">check_circle</span>
+            <span id="detail-btn-toggle-label">Mark ₹100 as Saved</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="detail-btn-prev" type="button" aria-label="Previous number"
+              class="btn-secondary h-11 px-3.5 rounded-xl inline-flex items-center justify-center gap-1 text-sm font-medium active:scale-95 transition-transform">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span class="hidden sm:inline">Prev</span>
+            </button>
+
+            <button id="detail-btn-next" type="button"
+              class="btn-secondary flex-1 sm:flex-initial h-11 px-4 rounded-xl inline-flex items-center justify-center gap-1.5 text-sm font-medium active:scale-95 transition-transform">
+              <span id="detail-btn-next-label">Next Number (#101)</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="detail-btn-cancel" type="button"
+          class="btn-ghost h-11 px-4 rounded-xl text-sm font-medium active:scale-95 transition-transform">
+          Cancel
+        </button>
+      </div>
+    </section>
+
+    <!-- Secondary Row: Saving Note & Item History -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+      <section aria-labelledby="note-heading" class="surface-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 id="note-heading" class="font-headline font-semibold text-lg">Saving Note</h2>
+            <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">edit_note</span>
+          </div>
+          <label for="saving-note-input" class="sr-only">Personal note for this saving</label>
+          <textarea id="saving-note-input" rows="3"
+            placeholder="Add a quick note (e.g. Skipped coffee out and moved this amount to savings)..."
+            class="app-input w-full rounded-xl p-3 text-sm resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <span id="note-status" class="text-xs text-muted">Saved locally</span>
+          <button id="btn-save-note" type="button"
+            class="btn-secondary h-9 px-4 rounded-xl text-xs font-semibold active:scale-95 transition-transform">
+            Save Note
+          </button>
+        </div>
+      </section>
+
+      <section aria-labelledby="history-heading" class="surface-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 id="history-heading" class="font-headline font-semibold text-lg">Item History</h2>
+          <span class="text-xs font-medium text-muted">2027 Log</span>
+        </div>
+        <ul id="item-history-list" class="divide-y divide-[var(--border-subtle)]"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MOBILE BOTTOM NAVIGATION (Dashboard only)
+       ========================================================= -->
+  <nav id="mobile-bottom-nav" aria-label="Primary mobile navigation"
+    class="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-30">
+    <div class="grid grid-cols-4 h-16">
+      <button type="button" data-nav="vault" class="mobile-nav-btn is-active flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+        <span>Vault</span>
+      </button>
+      <button type="button" data-nav="grid" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+        <span>Grid</span>
+      </button>
+      <button type="button" data-nav="activity" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+        <span>Activity</span>
+      </button>
+      <button type="button" data-nav="settings" class="mobile-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+        <span>Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       VIEW 2: NUMBER SELECTION MODAL (Centered Desktop / Sheet Mobile)
+       ========================================================= -->
+  <dialog id="save-modal" class="app-dialog" aria-labelledby="save-modal-title" aria-describedby="save-modal-desc">
+    <div class="dialog-panel w-full sm:w-[400px] sm:rounded-2xl p-6 flex flex-col gap-5">
+      <!-- Mobile Bottom Sheet Drag Handle -->
+      <div class="sm:hidden w-12 h-1 rounded-full bg-[var(--border-subtle)] mx-auto -mt-2 mb-1" aria-hidden="true"></div>
+
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-[#6D28D9] text-white inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">monetization_on</span>
+          </span>
+          <div>
+            <h2 id="save-modal-title" class="font-headline font-bold text-lg">Ready to save?</h2>
+            <p id="save-modal-desc" class="text-xs sm:text-sm text-muted">Have you saved this amount?</p>
+          </div>
+        </div>
+        <button id="save-modal-close" type="button" aria-label="Close dialog"
+          class="w-8 h-8 rounded-lg border border-subtle inline-flex items-center justify-center text-muted hover:text-[var(--text-primary)] active:scale-90 transition-transform">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="surface-sub rounded-xl py-7 px-4 text-center flex flex-col items-center gap-1">
+        <p id="save-modal-amount" class="font-headline font-bold text-4xl tabular-nums">₹100</p>
+        <p id="save-modal-meta" class="text-xs text-muted tabular-nums">Day #100 · Slot 1</p>
+      </div>
+
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+        <button id="save-modal-cancel" type="button"
+          class="btn-secondary h-11 sm:h-10 px-4 rounded-xl text-sm font-medium active:scale-95 transition-transform">
+          Cancel
+        </button>
+        <button id="save-modal-confirm" type="button"
+          class="btn-primary h-11 sm:h-10 px-5 rounded-xl text-sm font-semibold active:scale-95 transition-transform">
+          Mark as Saved
+        </button>
+      </div>
+
+      <button id="save-modal-details" type="button"
+        class="btn-ghost h-9 -mt-2 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        <span>View details, milestone &amp; add note</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Reset Challenge Confirmation Modal -->
+  <dialog id="reset-modal" role="alertdialog" class="app-dialog" aria-labelledby="reset-modal-title" aria-describedby="reset-modal-body">
+    <div class="dialog-panel w-[calc(100vw-2rem)] sm:w-[380px] rounded-2xl p-6 flex flex-col gap-5">
+      <div>
+        <h2 id="reset-modal-title" class="font-headline font-bold text-lg">Reset 2027 challenge?</h2>
+        <p id="reset-modal-body" class="text-sm text-muted mt-1.5">
+          All completed numbers, notes, and saved activity history will be cleared back to ₹0.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="reset-modal-cancel" type="button"
+          class="btn-secondary h-10 px-4 rounded-xl text-sm font-medium active:scale-95 transition-transform">
+          Cancel
+        </button>
+        <button id="reset-modal-confirm" type="button"
+          class="btn-danger h-10 px-4 rounded-xl text-sm font-semibold active:scale-95 transition-transform">
+          Reset
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Settings Modal -->
+  <dialog id="settings-modal" class="app-dialog" aria-labelledby="settings-modal-title">
+    <div class="dialog-panel w-[calc(100vw-2rem)] sm:w-[400px] rounded-2xl p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h2 id="settings-modal-title" class="font-headline font-bold text-lg">Challenge Settings</h2>
+        <button id="settings-modal-close" type="button" aria-label="Close settings"
+          class="w-8 h-8 rounded-lg border border-subtle inline-flex items-center justify-center text-muted hover:text-[var(--text-primary)]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="divide-y divide-[var(--border-subtle)] text-sm">
+        <div class="py-3 flex items-center justify-between">
+          <span>Challenge Year</span>
+          <span class="font-medium text-muted tabular-nums">2027</span>
+        </div>
+        <div class="py-3 flex items-center justify-between">
+          <span>Currency</span>
+          <span class="font-medium text-muted">Indian Rupee (₹)</span>
+        </div>
+        <div class="py-3 flex items-center justify-between">
+          <span>Target Total</span>
+          <span class="font-semibold tabular-nums">₹66,795</span>
+        </div>
+        <div class="py-3 flex items-center justify-between">
+          <span>Sound Effects</span>
+          <button id="settings-sound-toggle" type="button" aria-pressed="true"
+            class="btn-secondary h-8 px-3 rounded-lg text-xs font-semibold">
+            On
+          </button>
+        </div>
+        <div class="py-3 flex items-center justify-between">
+          <span>Appearance</span>
+          <button id="settings-theme-toggle" type="button" aria-pressed="false"
+            class="btn-secondary h-8 px-3 rounded-lg text-xs font-semibold">
+            Light (Yellow)
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-1">
+        <p class="text-xs font-semibold text-muted uppercase tracking-wide">Backup &amp; Restore</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-export-data" type="button"
+            class="btn-secondary h-10 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            Export JSON
+          </button>
+          <label class="btn-secondary h-10 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
+            Import JSON
+            <input id="input-import-data" type="file" accept="application/json" class="sr-only" />
+          </label>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button id="settings-modal-done" type="button"
+          class="btn-primary h-10 px-5 rounded-xl text-sm font-semibold active:scale-95 transition-transform">
+          Done
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Celebration Particle Layer -->
+  <div id="celebration-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="save-toast" role="status" aria-live="polite"
+    class="hidden fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#111116] text-[#FACC15] border border-[#CA8A04] shadow-xl">
+    <span class="w-6 h-6 rounded-full bg-[#6D28D9] text-white inline-flex items-center justify-center shrink-0">
+      <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">savings</span>
+    </span>
+    <span id="save-toast-text" class="text-sm font-semibold tabular-nums">Saved!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
