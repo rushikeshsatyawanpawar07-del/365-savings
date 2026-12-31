@@ -24,27 +24,62 @@
     };
   }
 
+  function normalizeState(parsed) {
+    const base = createDefaultState();
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return base;
+
+    if (parsed.completed && typeof parsed.completed === 'object' && !Array.isArray(parsed.completed)) {
+      Object.keys(parsed.completed).forEach(function (k) {
+        const n = Number(k);
+        if (Number.isInteger(n) && n >= 1 && n <= TOTAL_DAYS) {
+          const entry = parsed.completed[k];
+          const savedAt = entry && typeof entry === 'object' && typeof entry.savedAt === 'string' && !Number.isNaN(Date.parse(entry.savedAt))
+            ? entry.savedAt
+            : new Date().toISOString();
+          base.completed[n] = { savedAt: savedAt };
+        }
+      });
+    }
+
+    if (parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes)) {
+      Object.keys(parsed.notes).forEach(function (k) {
+        const n = Number(k);
+        if (Number.isInteger(n) && n >= 1 && n <= TOTAL_DAYS && typeof parsed.notes[k] === 'string') {
+          base.notes[n] = parsed.notes[k];
+        }
+      });
+    }
+
+    if (Array.isArray(parsed.activity)) {
+      base.activity = parsed.activity
+        .filter(function (entry) {
+          return entry && typeof entry === 'object' &&
+            Number.isInteger(Number(entry.num)) && Number(entry.num) >= 1 && Number(entry.num) <= TOTAL_DAYS &&
+            (entry.type === 'saved' || entry.type === 'removed' || entry.type === 'note') &&
+            typeof entry.at === 'string' && !Number.isNaN(Date.parse(entry.at));
+        })
+        .slice(0, 60)
+        .map(function (entry, index) {
+          return {
+            id: typeof entry.id === 'string' && entry.id ? entry.id : 'imported-' + index,
+            num: Number(entry.num),
+            type: entry.type,
+            at: entry.at,
+          };
+        });
+    }
+
+    if (typeof parsed.soundEnabled === 'boolean') base.soundEnabled = parsed.soundEnabled;
+    if (typeof parsed.darkMode === 'boolean') base.darkMode = parsed.darkMode;
+    return base;
+  }
+
   function loadState() {
     const base = createDefaultState();
     try {
       const raw = localStorage.getItem(STATE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          if (parsed.completed && typeof parsed.completed === 'object') {
-            Object.keys(parsed.completed).forEach(function (k) {
-              const n = Number(k);
-              if (Number.isInteger(n) && n >= 1 && n <= TOTAL_DAYS) {
-                base.completed[n] = parsed.completed[k] || { savedAt: new Date().toISOString() };
-              }
-            });
-          }
-          if (parsed.notes && typeof parsed.notes === 'object') base.notes = parsed.notes;
-          if (Array.isArray(parsed.activity)) base.activity = parsed.activity.slice(0, 60);
-          if (typeof parsed.soundEnabled === 'boolean') base.soundEnabled = parsed.soundEnabled;
-          if (typeof parsed.darkMode === 'boolean') base.darkMode = parsed.darkMode;
-        }
-        return base;
+        return normalizeState(JSON.parse(raw));
       }
 
       // Migrate legacy array-only storage key if present
@@ -972,14 +1007,8 @@
     reader.onload = function () {
       try {
         const imported = JSON.parse(String(reader.result));
-        if (!imported || typeof imported !== 'object') throw new Error('Invalid');
-        const next = createDefaultState();
-        if (imported.completed && typeof imported.completed === 'object') next.completed = imported.completed;
-        if (imported.notes && typeof imported.notes === 'object') next.notes = imported.notes;
-        if (Array.isArray(imported.activity)) next.activity = imported.activity.slice(0, 60);
-        if (typeof imported.soundEnabled === 'boolean') next.soundEnabled = imported.soundEnabled;
-        if (typeof imported.darkMode === 'boolean') next.darkMode = imported.darkMode;
-        state = next;
+        if (!imported || typeof imported !== 'object' || Array.isArray(imported)) throw new Error('Invalid');
+        state = normalizeState(imported);
         persist();
         applyThemeAndSound();
         renderDashboard();
@@ -1037,7 +1066,10 @@
   // Register Service Worker for PWA installability & offline support
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function () {});
+      navigator.serviceWorker
+        .register('/sw.js', { updateViaCache: 'none' })
+        .then(function (registration) { return registration.update(); })
+        .catch(function () {});
     });
   }
 })();

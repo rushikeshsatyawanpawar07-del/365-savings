@@ -1,6 +1,7 @@
 /* 365 Savings — Design System & Custom Styles */
 
 :root {
+  color-scheme: light;
   --bg-canvas: #FACC15;
   --text-canvas: #111116;
   --surface-lowest: #FEF9C3;
@@ -27,6 +28,7 @@
 }
 
 html.dark {
+  color-scheme: dark;
   --bg-canvas: #0B0B10;
   --text-canvas: #F5F3FF;
   --surface-lowest: #14141D;
@@ -300,11 +302,32 @@ html.dark .mobile-vault-card {
   background-color: var(--surface-low);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
+  caret-color: var(--text-primary);
+  -webkit-text-fill-color: var(--text-primary);
 }
 
 .app-input::placeholder {
   color: var(--text-muted);
   opacity: 0.78;
+  -webkit-text-fill-color: var(--text-muted);
+}
+
+html.dark .app-input {
+  background-color: #1B1B27;
+  border-color: #4C1D95;
+  color: #F5F3FF;
+  caret-color: #FACC15;
+  -webkit-text-fill-color: #F5F3FF;
+}
+
+html.dark .app-input::placeholder {
+  color: #C4B5FD;
+  opacity: 0.9;
+  -webkit-text-fill-color: #C4B5FD;
+}
+
+html.dark .app-input::-webkit-search-cancel-button {
+  filter: invert(1);
 }
 
 .app-input:focus {
