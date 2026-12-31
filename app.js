@@ -74,6 +74,7 @@
   let searchQuery = '';
   let selectedNumber = null;
   let currentDetailNumber = null;
+  let lastDashboardScrollY = 0;
 
   function persist() {
     try {
@@ -89,6 +90,14 @@
   // -------------------- Helpers --------------------
   function formatINR(num) {
     return '₹' + Number(num).toLocaleString('en-IN');
+  }
+
+  function formatProgressPercent(pct) {
+    if (pct <= 0) return '0%';
+    if (pct < 0.01) return '<0.01%';
+    if (pct < 10) return pct.toFixed(2) + '%';
+    if (pct >= 100) return '100%';
+    return pct.toFixed(1) + '%';
   }
 
   function isCompleted(num) {
@@ -349,25 +358,30 @@
     const remaining = TOTAL_TARGET - totalSaved;
     const completedCount = completedKeys.length;
     const unlockedMax = getUnlockedMaxDay();
-    const pct = Math.min(100, Math.round((totalSaved / TOTAL_TARGET) * 100));
+    const activeStage = STAGES[activeStageId - 1] || STAGES[0];
+    const slotDone = getStageCompletedCount(activeStage);
+    const rawPct = totalSaved <= 0 ? 0 : Math.min(100, (totalSaved / TOTAL_TARGET) * 100);
+    const pctLabel = formatProgressPercent(rawPct);
+    const barWidth = rawPct <= 0 ? 0 : Math.max(rawPct, 0.4);
 
     // Desktop stats
     document.getElementById('stat-total-saved').textContent = formatINR(totalSaved);
     document.getElementById('stat-remaining').textContent = formatINR(remaining);
-    document.getElementById('stat-completed').textContent = completedCount + ' / ' + unlockedMax;
-    document.getElementById('stat-completed-total').textContent = completedCount + ' of ' + TOTAL_DAYS + ' total days';
-    document.getElementById('stat-progress').textContent = pct + '%';
+    document.getElementById('stat-completed').textContent = 'Slot progress: ' + slotDone + ' / ' + activeStage.total;
+    document.getElementById('stat-completed-total').textContent = 'Overall: ' + completedCount + ' / ' + TOTAL_DAYS;
+    document.getElementById('stat-progress').textContent = pctLabel;
     document.getElementById('progress-label').textContent = formatINR(totalSaved) + ' of ' + formatINR(TOTAL_TARGET);
-    document.getElementById('progress-fill').style.width = pct + '%';
-    document.getElementById('progress-track').setAttribute('aria-valuenow', String(pct));
+    document.getElementById('progress-fill').style.width = barWidth + '%';
+    document.getElementById('progress-track').setAttribute('aria-valuenow', rawPct.toFixed(2));
 
     // Mobile vault stats
     document.getElementById('m-stat-total-saved').textContent = formatINR(totalSaved);
     document.getElementById('m-stat-remaining').textContent = formatINR(remaining);
-    document.getElementById('m-stat-completed').textContent = completedCount + ' / ' + unlockedMax;
-    document.getElementById('m-stat-progress').textContent = pct + '%';
+    document.getElementById('m-stat-completed').textContent = slotDone + ' / ' + activeStage.total;
+    document.getElementById('m-stat-completed-total').textContent = 'Overall: ' + completedCount + ' / ' + TOTAL_DAYS;
+    document.getElementById('m-stat-progress').textContent = pctLabel;
     document.getElementById('m-progress-label').textContent = formatINR(totalSaved) + ' / ' + formatINR(TOTAL_TARGET);
-    document.getElementById('m-progress-fill').style.width = pct + '%';
+    document.getElementById('m-progress-fill').style.width = barWidth + '%';
 
     const searchEl = document.getElementById('number-search');
     if (searchEl) searchEl.placeholder = 'Find number (1–' + unlockedMax + ')...';
@@ -402,6 +416,7 @@
       btn.addEventListener('click', function () {
         playTapSound();
         activeStageId = stage.id;
+        updateStats();
         renderStages();
         renderGrid();
       });
@@ -607,7 +622,7 @@
     currentDetailNumber = clamped;
 
     const done = isCompleted(clamped);
-    const pctShare = ((clamped / TOTAL_TARGET) * 100).toFixed(2) + '%';
+    const pctShare = formatProgressPercent((clamped / TOTAL_TARGET) * 100);
     const note = state.notes[clamped] || '';
     const savedInfo = state.completed[clamped];
 
@@ -649,10 +664,11 @@
     nextBtn.classList.toggle('opacity-40', nextDisabled);
     nextBtn.classList.toggle('cursor-not-allowed', nextDisabled);
 
+    const currentStage = getStageForNumber(clamped);
     document.getElementById('detail-btn-next-label').textContent = clamped >= TOTAL_DAYS
       ? 'Final Day'
       : nextLocked
-        ? 'Slot Locked (#' + nextNum + ')'
+        ? 'Locked — complete ' + currentStage.shortTitle + ' first'
         : 'Next Number (#' + nextNum + ')';
 
     // Note
@@ -717,9 +733,13 @@
     headerDashboard.classList.remove('hidden');
     mobileBottomNav.classList.remove('hidden');
     renderDashboard();
+    window.scrollTo({ top: lastDashboardScrollY, behavior: 'auto' });
   }
 
   function showDetailView(num) {
+    if (viewDashboard && !viewDashboard.hidden) {
+      lastDashboardScrollY = window.scrollY || 0;
+    }
     if (saveModal.open) saveModal.close();
     selectedNumber = null;
     viewDashboard.hidden = true;
@@ -730,6 +750,8 @@
     mobileBottomNav.classList.add('hidden');
     renderDetail(num);
     window.scrollTo({ top: 0, behavior: 'auto' });
+    const titleEl = document.getElementById('detail-title');
+    if (titleEl) titleEl.focus({ preventScroll: true });
   }
 
   function navigateToDashboard() {
@@ -743,7 +765,9 @@
   function navigateToDetail(num) {
     const unlockedMax = getUnlockedMaxDay();
     if (num > unlockedMax && !isCompleted(num)) {
-      showToast('Complete the current slot to unlock #' + num);
+      const lockedStage = getStageForNumber(num);
+      const prevStage = STAGES[Math.max(0, lockedStage.id - 2)];
+      showToast('Locked — complete ' + prevStage.shortTitle + ' first');
       return;
     }
     const targetHash = '#day/' + num;
@@ -760,6 +784,13 @@
     if (match) {
       const num = Number(match[1]);
       if (num >= 1 && num <= TOTAL_DAYS) {
+        if (num > getUnlockedMaxDay() && !isCompleted(num)) {
+          const lockedStage = getStageForNumber(num);
+          const prevStage = STAGES[Math.max(0, lockedStage.id - 2)];
+          showToast('Locked — complete ' + prevStage.shortTitle + ' first');
+          window.location.hash = '#dashboard';
+          return;
+        }
         showDetailView(num);
         return;
       }
@@ -842,9 +873,9 @@
     addActivity(currentDetailNumber, 'note');
     persist();
     playTapSound();
+    renderDetail(currentDetailNumber);
     document.getElementById('note-status').textContent = 'Note saved just now';
     showToast('Note saved');
-    renderDetail(currentDetailNumber);
     renderActivity();
   });
 

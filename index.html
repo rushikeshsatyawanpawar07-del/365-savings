@@ -142,8 +142,9 @@
           <p id="m-stat-remaining" class="text-sm font-semibold text-[#FACC15] tabular-nums">₹66,795</p>
         </div>
         <div>
-          <p class="text-[11px] text-[#FEF9C3]/70">Completed</p>
+          <p class="text-[11px] text-[#FEF9C3]/70">Slot progress</p>
           <p id="m-stat-completed" class="text-sm font-semibold text-[#FACC15] tabular-nums">0 / 100</p>
+          <p id="m-stat-completed-total" class="text-[10px] text-[#FEF9C3]/70 tabular-nums">Overall: 0 / 365</p>
         </div>
         <div class="text-right">
           <p class="text-[11px] text-[#FEF9C3]/70">Target</p>
@@ -182,8 +183,8 @@
             <span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">check_circle</span>
           </div>
           <div>
-            <p id="stat-completed" class="font-headline font-bold text-2xl tabular-nums">0 / 100</p>
-            <p id="stat-completed-total" class="text-[11px] text-muted tabular-nums mt-0.5">0 of 365 total days</p>
+            <p id="stat-completed" class="text-sm font-semibold tabular-nums">Slot progress: 0 / 100</p>
+            <p id="stat-completed-total" class="text-xs text-muted tabular-nums mt-0.5">Overall: 0 / 365</p>
           </div>
         </article>
 
@@ -315,6 +316,10 @@
         </div>
       </div>
     </section>
+
+    <footer class="text-center text-xs text-muted pt-1 pb-2">
+      Your progress is saved in this browser. Export a backup regularly so you don’t lose it.
+    </footer>
   </main>
 
   <!-- =========================================================
@@ -331,7 +336,7 @@
           </span>
           <div>
             <div class="flex flex-wrap items-center gap-2.5">
-              <h2 id="detail-title" class="font-headline font-bold text-2xl sm:text-3xl tabular-nums">Number #100</h2>
+              <h2 id="detail-title" tabindex="-1" class="font-headline font-bold text-2xl sm:text-3xl tabular-nums focus:outline-none">Number #100</h2>
               <span id="detail-status-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full surface-sub text-xs font-medium">
                 Pending
               </span>
@@ -573,6 +578,9 @@
 
       <div class="flex flex-col gap-2 pt-1">
         <p class="text-xs font-semibold text-muted uppercase tracking-wide">Backup &amp; Restore</p>
+        <p class="text-xs text-muted leading-relaxed">
+          Your progress is saved in this browser. Export a backup regularly so you don’t lose it.
+        </p>
         <div class="grid grid-cols-2 gap-2.5">
           <button id="btn-export-data" type="button"
             class="btn-secondary h-10 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5">

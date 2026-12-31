@@ -56,6 +56,11 @@ html.dark {
   box-sizing: border-box;
 }
 
+/* Ensure the HTML hidden attribute always overrides utility display classes (e.g. Tailwind .flex) */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }
